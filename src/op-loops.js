@@ -1,38 +1,31 @@
 "use strict";
-//Operators
-let c = 0;
-console.log(c || 10);
-console.log(c ?? 20);
+//Loops 
+// While
+// let count = 12;
 
-// Leap year
-
-// let year = Number(prompt("Введите год: "));
-// console.log(year);
-
-// if (Number.isNaN(year)) {
-//   console.log("Некоректные данные ");
-// } else if (year % 100 === 0) {
-//   if (year % 400 === 0) {
-// console.log("Это высокосный год");
-//   } else {
-// console.log("Не выскосный год");
-//   }
-// } else if (year % 4 === 0 && year > 4) {
-//   console.log("Это высокосный год");
-// } else {
-//   console.log("Не выскосный год");
-// }
-//
-
-// if (Number.isNaN(year)) {
-//   console.log("Некоректные данные ");
-// } else   {
-//   year % 4 === 0 &&
-    // (year % 100 !== 0 || year % 400 === 0) &&
-    // year > 4 &&
-    // console.log("Это высокосный год");
-// 
-//   (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)) ||
-    // console.log("Не выскосный год");
+// while(count < 10) {
+    // console.log(count);
+    // count++;
 // }
 
+// do-while
+// do {
+    // console.log(count);
+    // count--;
+// } while(count < 10);
+
+//for 
+// for (let i = 1; i < 10; i++) {
+    //   if ((i === 5)) continue;
+//   console.log(`${i * 2}`);
+// }
+
+//Multiple table
+
+outer: for(let i = 1; i < 10; i++){
+    inner: for(let j = 2; j < 10; j++){
+        if(i === 5) continue outer;
+        if(j === 5) continue outer;
+        console.log(`${i} * ${j} = ${i * j}`);
+    }
+}
