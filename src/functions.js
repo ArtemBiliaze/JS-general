@@ -19,27 +19,50 @@
 
 //Check age
 
-let age = 10;
-let welcome;
-if (age < 18) {
-  //   function welcome() {
-  // console.log("You are too musch young!!!");
-  //   }
-  welcome = function () {
-    console.log("You are too musch young!!!");
-  };
-  //   welcome();
-} else {
-  //   function welcome() {
-  // console.log("You are enough adult!!!");
-  //   }
-  welcome = function () {
-    console.log("You are enough adult!!!");
-  };
-}
+// let age = 10;
+// let welcome;
+// if (age < 18) {
+//   function welcome() {
+// console.log("You are too musch young!!!");
+//   }
+//   welcome = function () {
+// console.log("You are too musch young!!!");
+//   };
+//   welcome();
+//} else {
+//   function welcome() {
+// console.log("You are enough adult!!!");
+//   }
+//   welcome = function () {
+// console.log("You are enough adult!!!");
+//   };
+// }
 //welcome();
 
 //Arrow function
 
-const function3 = (par) => par * 2;
-console.log(function3(5));
+// const function3 = (par1, par2) => par1 ** par2;
+// console.log(function3(5, 6));
+
+//Change global var as param
+
+// let brend = "Stiga";
+// let ttBlade = "Donic";
+
+// function changeArg(brend = 'TSP', ttBlade = 'Xiom') {
+//   brend = "Butterfly";
+//   ttBlade = "DHS";
+//   console.log(brend);
+//   console.log(ttBlade);
+//   return (
+// `${brend} + ${ttBlade}`
+// );
+// }
+// console.log(changeArg());
+// console.log(brend)
+// console.log(ttBlade);
+
+// function add(a, b) {
+//   return (a ?? 10) + (b ?? 20);
+// }
+// console.log(add(0));
