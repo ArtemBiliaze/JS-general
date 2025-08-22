@@ -66,3 +66,66 @@
 //   return (a ?? 10) + (b ?? 20);
 // }
 // console.log(add(0));
+
+//Calculator
+// const sum = (a, b) => a + b;
+// const sub = (a, b) => a - b;
+// const div = (a, b) => a / b;
+// const mul = (a, b) => a * b;
+//
+// const calc = (num1, num2, mathOperation) => {
+//   if (Number.isNaN(num1 - num2)) {
+// return "Enter number, please! ";
+//   }
+//   let opration;
+//   switch (mathOperation) {
+// case "+": {
+//   opration = sum;
+//   break;
+// }
+// case "-": {
+//   opration = sub;
+//   break;
+// }
+// case "/": {
+//   opration = div;
+//   break;
+// }
+// case "*": {
+//   opration = mul;
+//   break;
+// }
+// default:
+//   console.log("Unknown math ");
+//   break;
+//   }
+//   if (typeof opration === "function") {
+// return opration(num1, num2);
+//   } else {
+// return "Unknown math ";
+//   }
+// };
+//
+// const userInput1 = Number(Number(prompt("First number")))
+//   ? userInput1
+//   : Number(prompt("First number"));
+// const userInput2 = Number(prompt("Second number"));
+// const mathOp = prompt("Enter math");
+// const result = calc(userInput1, userInput2, mathOp);
+//
+// console.log(result)
+
+// const mul = (a, b) => a * b;
+//
+// const noPureFunction = (a, b) => {
+// a = a * Math.random()
+// return a + b;
+// }
+// console.log(noPureFunction(10, 20));
+// console.log(noPureFunction(10, 20));
+// console.log(noPureFunction(10, 20));
+
+let c = 10;
+const add1 = (d) => (c += d);
+console.log(add1(10));
+console.log(c);
