@@ -125,7 +125,58 @@
 // console.log(noPureFunction(10, 20));
 // console.log(noPureFunction(10, 20));
 
-let c = 10;
-const add1 = (d) => (c += d);
-console.log(add1(10));
-console.log(c);
+// let c = 10;
+// const add1 = (d) => (c += d);
+// console.log(add1(10));
+// console.log(c);
+//
+
+//Stack
+// debugger
+// function greet(person) {
+// console.log(`Hello ${person}`)
+// }
+// greet('Jhon')
+// console.log('Bye-bye')
+
+//Mzximum
+// debugger
+// function chicken() {
+//   return egg();
+// }
+// function egg() {
+//   return chicken();
+// }
+
+//console.log(chicken())
+
+//*single responsibility
+// const showSomething = (str) => {
+    //console.log(`${str} + smth`)
+    // return `${str} + smth`;
+// };
+// 
+//showSomething('stiga')
+// console.log(showSomething("stiga"));
+
+//*Documentation JSDoc
+/**
+ * 
+ * @param {number} ballAmount 
+ * @param {number} wall 
+ * @param {number} diameter 
+ * @returns {number} - amount of  volumes
+ */
+function getVolumes(ballAmount, wall, diameter){
+    let result = 0;
+    for(let i =1; i <= ballAmount; i++){
+        let innerDiameter = diameter + 2 * wall * (i-2);
+        let volume = Math.PI * innerDiameter ** 3 /6;
+        result += volume;
+    }
+    return result.toFixed(5);
+}
+getVolumes(12, 0.01, 0.5)
+
+let constFunction = new Function(['arg1', 'arg1', 'return arg1 + arg2']);
+
