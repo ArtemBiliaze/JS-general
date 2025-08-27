@@ -1,32 +1,119 @@
 "use strict";
-const user = {
-  firstName: "John",
-  lastName: "Doe",
-  age: 42,
-  login: "j_d",
-  email: "j_d@uk.com",
-  isMarried: true,
-  1: 1,
-  2: 2,
-  'home address': 'Kyiv'
+
+// let title = 'MS';
+// const sportsmen = {
+// [title]: 'MS'
+// }
+// console.log(sportsmen)
+
+// function setTitle(rate) {
+//   let title;
+//   let address = 'Ukraine';
+//   if (rate >= 60) {
+    // title = "MS";
+//   } else if (rate >= 40) {
+    // title = "KMS";
+//   } else {
+    // title = "ordinary sportsmen";
+//   }
+//   const sportsmen = {
+    //  title,
+    //  address,
+//   };
+//   return sportsmen;
+// }
+// console.log(setTitle(60))
+
+// const user = {
+    // name: 'John',
+    // say: function(){
+        // return 'Hello Everybody!'
+    // }
+    // say(){
+        // return "Hello Everybody!";
+    //}
+// }
+// user.say = function(){
+    // return "Hello Everybody!";
+// }
+// console.log(user.say())
+
+//*Car obj
+let color = 'green'
+const car = {
+  brand: "BMW",
+  model: "X8",
+  "year 0f release": 2026,
+  transmition: "avtomatic",
+  isWell: true,
+  color,
+  run(driver) {
+    return `Run and drive - ${driver} on ${this.brend} - ${this.model}!`;
+  },
+  go: (driver) => {
+    return `Run and drive - ${driver} on ${this.brend} - ${this.model}!`;
+  },
 };
-console.log(user);
-const person = new Object(user);
-// const arr = new Object(Array());
-// console.log(arr);
-console.log(person)
-console.log(user === person)
+//console.log(car);
+// console.log(car.run('Artem'))
+// console.log(car.go("Artem"));
+// console.log(car.fly("Artem"));
+// console.log('color' in car)
+// 
+//for ... in
+// for(let key in car){
+    // if(typeof car[key] !== 'function'){
+        // console.log(`${key} : ${car[key]}`)
+    // }
+// }
 
-//CRUD
-//Create
-user.phone = '+380634761650';
-console.log(user)
-//Read
-//Update
-user.age = 21;
-console.log(user['home address'])
+// const car2 = {
+    // brend: 'BMW',
+    // model: 'X8',
+    // 'year 0f release': 2026,
+    // transmition: 'avtomatic',
+    // isWell: true,
+    // color,
+    // run(driver){
+        // return `Run and drive - ${driver}!`;
+    // },
+// }
 
-console.log(user);
-//Delete
-delete user[1];
-console.log(user);
+// const car3 = car;
+// console.log(car === car2)
+// console.log(car === car3);
+//console.log(car2)
+// const emptyObj = {}
+// const checkEmpty = (obj) => Object.keys(obj).length === 0;
+// console.log(checkEmpty(car2));
+// console.log(checkEmpty(emptyObj));
+
+//*This
+
+const desctop = {
+    brand: 'Intel',
+}
+const laptop ={
+    brand: 'Dell',
+}
+function showBrend(){
+    return this.brand
+}
+
+function func(){
+    return this;
+}
+
+const arrowFunc = () => this;
+const bindArrow = func.bind(laptop)
+laptop.show = showBrend;
+desctop.show = showBrend;
+console.log(bindArrow())
+// console.log(func())
+// console.log(arrowFunc());
+console.log(laptop.show());
+console.log(desctop.show.call(car))
+console.log(desctop.show.apply(car));
+
+const bindShow = laptop.show.bind(car)
+console.log(bindShow())
