@@ -153,30 +153,75 @@
 //*single responsibility
 // const showSomething = (str) => {
     //console.log(`${str} + smth`)
-    // return `${str} + smth`;
-// };
 // 
-//showSomething('stiga')
+    // function aaa() {
+    //   let bb = "bb";
+    //   console.log(str)
+    // }
+    //  return `${str} + smth`;
+// };
+
+// showSomething('stiga')
 // console.log(showSomething("stiga"));
-
+// 
 //*Documentation JSDoc
+// /**
+//  * 
+//  * @param {number} ballAmount 
+//  * @param {number} wall 
+//  * @param {number} diameter 
+//  * @returns {number} - amount of  volumes
+// */
+// function getVolumes(ballAmount, wall, diameter){
+    // let result = 0;
+    // for(let i =1; i <= ballAmount; i++){
+        // let innerDiameter = diameter + 2 * wall * (i-2);
+        // let volume = Math.PI * innerDiameter ** 3 /6;
+        // result += volume;
+    // }
+    // return result.toFixed(5);
+// }
+// getVolumes(12, 0.01, 0.5)
+// 
+// let constFunction = new Function(['arg1', 'arg1', 'return arg1 + arg2']);
+// 
+// 
+
+// * Counter 
+// let count = 0;
+// function counter(){
+    // return ++count;
+// }
+// 
+// console.log(counter())
+// console.log(counter());
+// 
 /**
+ * let a;
+ * lexEnv = {
+ *        envRecord: {
+ *             a: undefined,
+ *             this  
+ *             }
+ *         link => outerEnv
+ * }
  * 
- * @param {number} ballAmount 
- * @param {number} wall 
- * @param {number} diameter 
- * @returns {number} - amount of  volumes
- */
-function getVolumes(ballAmount, wall, diameter){
-    let result = 0;
-    for(let i =1; i <= ballAmount; i++){
-        let innerDiameter = diameter + 2 * wall * (i-2);
-        let volume = Math.PI * innerDiameter ** 3 /6;
-        result += volume;
-    }
-    return result.toFixed(5);
-}
-getVolumes(12, 0.01, 0.5)
+//  */function counter() {
+    // let count = 0;
+    // return function(){
+        // count++;
+        // return count;
+    // };
+ }
 
-let constFunction = new Function(['arg1', 'arg1', 'return arg1 + arg2']);
+//  const counter1 = counter();
+//   const counter2 = counter();
+//  console.log(counter1())
+//   console.log(counter1());
+//    console.log(counter1());
+    // console.log(counter2());
+    // console.log(counter2());
+    // console.log(counter2());
+    // console.log(counter2());
 
+    
