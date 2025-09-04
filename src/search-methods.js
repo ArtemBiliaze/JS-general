@@ -1,60 +1,37 @@
 "use strict";
-function Player(firstName, lastName, foreHand, backHand, age, rate, city) {
-  this.firstName = firstName;
-  this.lastName = lastName;
-  this.foreHand = foreHand;
-  this.backHand = backHand;
-  this.age = age;
-  this.rate = rate;
-  this.city = city;
-}
 
-const maLong = new Player(
-  "Ma",
-  "Long",
-  "Butterfly Tenegry 19",
-  "Donic Acuda s1",
-  35,
-  40,
-  "Dnipro"
-);
-
-const xuXin = new Player(
-  "Xu",
-  "Xin",
-  "Butterfly Tenegry 05",
-  "Stiga Calibra",
-  30,
-  38,
-  "Kiev"
-);
-
-const kokiNiva = new Player(
-  "Koki",
-  "Niva",
-  "DHS Huricane",
-  "TSP",
-  25,
-  35,
-  "Odessa"
-);
-
-const players = [maLong, xuXin, kokiNiva];
- function getProps(limage){
-    if(this.age > limage){
-        console.log(`This player is too ald`)
-    } else {
-        for(const key in this){
-            console.log(`${key} = ${this[key]}`)
-        }
+//let a;
+//*forEach()
+const arr1 = [1,2, 3, 4, 7, 9, 11]
+//console.log(arr1)
+//arr1.forEach((el, index, arr) => arr1[index] = el * 5);
+//console.log(arr1);
+//* Own implementation of forEach
+function myForEach (arr, callback, thisArg) {
+    for(let i = 0; i < arr.length; i++){
+        callback.call(thisArg, arr[i], i, arr);
     }
- }
+}
+myForEach(arr1, (el) => {console.log(el)})
 
-const getPropsWithThis = getProps.bind(maLong, 25)
- const limAge = 40;
+//*find
 
- for(const player of players){
-    getProps.call(player, limAge) 
-    console.log(('----------------------'))
- }
-getPropsWithThis()
+const arr2 = ['Donic', 'TSP', 'DHS', 'Stiga']
+//console.log(arr2.findIndex(el => el === 'DHSs'))
+//console.log(arr1.findLastIndex((el) => el % 2 === 0));
+
+//*map
+const strIntArr = ['1', '5', '10']
+//console.log(strIntArr);
+const parseToInt = (el) => Number(el);
+const intArr = strIntArr.map(parseToInt);
+//console.log(intArr)
+//*Own implementation of map
+function myMap(arr, callback, thisArg) {
+    const result = [];
+    for(let i = 0; i < arr.length; i++) {
+        result.push(callback.apply(thisArg, [arr[i], i, arr]));
+    }
+    return result;
+}
+console.log(myMap(strIntArr, parseToInt));
