@@ -119,7 +119,7 @@
 
 //*Constructor
 
-// function Car(brand, model, transmition, color = "black") {
+// function Car(brand, model, transmition = 'auto', color = "black") {
 //   this.brand = brand;
 //   this.model = model;
 //   this.transmition = transmition;
@@ -129,9 +129,64 @@
 //   };
 // }
 
-// const bmw = new Car('Bmd', 'x5', 'auto');
+// const bmw = new Car('Bmd', 'x5', 'auto', 'black');
+// const toyota = new Car('Toyota', 'Camry')
 // console.log(bmw)
+// console.log(toyota);
+// bmw.maxSpeed = 240;
+// console.log(Object.getOwnPropertyDescriptor(bmw, 'color'));
+// console.log(Object.getOwnPropertyDescriptors(bmw, "color"));
+// Object.defineProperty(toyota, 'minSpeed', {
+    // value: 0,
+    // enumerable: true,
+    // writable: true,
+    // configurable: true
+// })
+// Object.freeze(toyota)
+// console.log(Object.getOwnPropertyDescriptors(toyota));
+
+//Object.preventExtensions(bmw);
+// Object.defineProperties(bmw, {
+    // year: {
+        // value: 1985,
+        // writable: true,
+        // enumerable: true,
+    // },
+    // maxSpeed: {
+        // value: 350,
+    // }
+// })
+// console.log(bmw)
+// console.log(Object.getOwnPropertyDescriptor(bmw, "year"));
 // 
+//console.log(toyota.minSpeed = 10);
+//delete toyota.minSpeed;
+
+// for (const keys in toyota){
+    // console.log(keys)
+// }
+// 
+// const extendObj = {
+    // maxSpeed: 350,
+    // year: 2000,
+// }
+// const newBmw = Object.assign({}, bmw, extendObj);
+// console.log(newBmw)
+// const ObjProto = Object.create(Array, {
+//   num: {
+    // value: 20,
+    // enumerable: true,
+    // writable: true,
+//   },
+//   string: {
+    // value: 'str',
+    // enumerable: true,
+    // writable: true,
+//   },
+//});
+
+//console.log(ObjProto)
+// =====================================
 // const arr = []
 // console.log(Array.isArray(bmw))
 // console.log(Array.isArray(arr));
@@ -139,28 +194,71 @@
 
 //Multiple price
 
-const price = {
-    tea: 50,
-    coffe: 100,
-    milk: 50,
-    onion: 10,
-    waiter: 'Jhon',
-    isPaid: false,
-}
+// const price = {
+    // tea: 50,
+    // coffe: 100,
+    // milk: 50,
+    // onion: 10,
+    // waiter: 'Jhon',
+    // isPaid: false,
+// }
+// 
+// for(let key in price){
+    // console.log(`${key} - ${price[key]}`);
+// }
+// 
+// function multPrice (bill){
+    // for(let key in bill){
+        // if(typeof bill[key] === 'number'){
+            // bill[key] *= 2;
+        // }
+    // }
+// }
+// 
+// multPrice(price)
+// for (let key in price) {
+//   console.log(`${key} - ${price[key]}`);
+// }
 
-for(let key in price){
-    console.log(`${key} - ${price[key]}`);
-}
+//* Math
+//console.log(Math.random() * 10)
 
-function multPrice (bill){
-    for(let key in bill){
-        if(typeof bill[key] === 'number'){
-            bill[key] *= 2;
-        }
-    }
-}
+// function getRandomRange(min, max){
+    // return Math.floor(Math.random() * (max - min) + min);
+// }
+// console.log(getRandomRange(10, 80));
 
-multPrice(price)
-for (let key in price) {
-  console.log(`${key} - ${price[key]}`);
-}
+//*Number
+console.log((123456778890945837261514).toExponential())
+
+//*Date 
+const date = new Date();
+console.log(date)
+console.log(date.toDateString());
+console.log(date.toISOString());
+console.log(date.toLocaleDateString());
+console.log(date.getDay());
+console.log(Date.now());
+
+
+//*String
+let sams = ' Samsung'
+let gap = ' '
+let nokia = 'Nokia '
+
+let together = sams.concat(gap, nokia)
+console.log(sams.length)
+console.log(sams.charAt(5))
+console.log(sams.charCodeAt(5));
+console.log('----------------------------');
+console.log(together)
+console.log(together.includes('s', 5));
+console.log(together.indexOf(' ', 100)); //вернет длинну строки
+console.log(together.lastIndexOf('a'));
+console.log(nokia.repeat(3));
+console.log(nokia.padEnd(20, '/'));
+console.log("----------------------------");
+console.log(together.slice(2, 5));
+console.log(together.split(' '));
+console.log(together.trim().split(' '));
+

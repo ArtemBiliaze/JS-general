@@ -152,50 +152,50 @@
 
 //*single responsibility
 // const showSomething = (str) => {
-    //console.log(`${str} + smth`)
-// 
-    // function aaa() {
-    //   let bb = "bb";
-    //   console.log(str)
-    // }
-    //  return `${str} + smth`;
+//console.log(`${str} + smth`)
+//
+// function aaa() {
+//   let bb = "bb";
+//   console.log(str)
+// }
+//  return `${str} + smth`;
 // };
 
 // showSomething('stiga')
 // console.log(showSomething("stiga"));
-// 
+//
 //*Documentation JSDoc
 // /**
-//  * 
-//  * @param {number} ballAmount 
-//  * @param {number} wall 
-//  * @param {number} diameter 
+//  *
+//  * @param {number} ballAmount
+//  * @param {number} wall
+//  * @param {number} diameter
 //  * @returns {number} - amount of  volumes
 // */
 // function getVolumes(ballAmount, wall, diameter){
-    // let result = 0;
-    // for(let i =1; i <= ballAmount; i++){
-        // let innerDiameter = diameter + 2 * wall * (i-2);
-        // let volume = Math.PI * innerDiameter ** 3 /6;
-        // result += volume;
-    // }
-    // return result.toFixed(5);
+// let result = 0;
+// for(let i =1; i <= ballAmount; i++){
+// let innerDiameter = diameter + 2 * wall * (i-2);
+// let volume = Math.PI * innerDiameter ** 3 /6;
+// result += volume;
+// }
+// return result.toFixed(5);
 // }
 // getVolumes(12, 0.01, 0.5)
-// 
+//
 // let constFunction = new Function(['arg1', 'arg1', 'return arg1 + arg2']);
-// 
-// 
+//
+//
 
-// * Counter 
+// * Counter
 // let count = 0;
 // function counter(){
-    // return ++count;
+// return ++count;
 // }
-// 
+//
 // console.log(counter())
 // console.log(counter());
-// 
+//
 /**
  * let a;
  * lexEnv = {
@@ -206,22 +206,57 @@
  *         link => outerEnv
  * }
  * 
-//  */function counter() {
-    // let count = 0;
-    // return function(){
-        // count++;
-        // return count;
-    // };
- }
+//  */ function counter() {
+  // let count = 0;
+  // return function(){
+  // count++;
+  // return count;
+  // };
+}
 
 //  const counter1 = counter();
 //   const counter2 = counter();
 //  console.log(counter1())
 //   console.log(counter1());
 //    console.log(counter1());
-    // console.log(counter2());
-    // console.log(counter2());
-    // console.log(counter2());
-    // console.log(counter2());
+// console.log(counter2());
+// console.log(counter2());
+// console.log(counter2());
+// console.log(counter2());
 
-    
+//* Recursion
+//* Fibonacci
+//1, 1, 2, 3, 5, 8, 13
+// Iterration
+// function fib(n) {
+//   let fib1 = 1;
+//   let fib2 = 1;
+//   for (let i = 3; i <= n; i++) {
+    // const fibNext = fib1 + fib2;
+    // fib1 = fib2;
+    // fib2 = fibNext;
+//   }
+//   return fib2;
+// }
+// console.log(fib(6));
+
+//Fib recursion
+// function fibonacci(position){
+//    return position < 3 ? 1 : fibonacci(position - 1) + fibonacci(position - 2);
+// }
+// console.log(fibonacci(10))
+
+//* Send email
+//
+// function sendEmail(emailAddress){
+    // console.log(`sending email to ${emailAddress}`);
+// }
+
+//*iteration
+
+//*Recursion
+
+// function sum(n) {
+    // return n === 0  ? 0 : n + sum(n - 1);
+// }
+// console.log(sum(7000))
