@@ -1,47 +1,21 @@
-// __proto__ prototype
-const animal = {
-  type: "common",
-  limbAmount: 4,
-  move() {
-    console.log("I can move");
-  },
-  eat() {
-    console.log("I can eat");
-  },
+'use strict'
+
+function Country(title = 'Ukraine', capital="Kiev", ) {
+    this.title = title;
+    this.capital = capital;
+    // this.getInfo = function(){
+        // return `Capital is ${this.capital}`
+    // }
+}
+Country.prototype.getInfo = function () {
+  return `Capital is ${this.capital}`;
 };
 
-const mammal = {
-  type: "mammal",
-  eat() {
-    console.log("I  ate milk");
-  },
-};
+const ukraine = new Country();
+const usa = new Country('USA', 'Washington')
 
-const cat = {
-  name: "cat",
-  maxWeight: 30,
-  maxAge: 20,
-  move() {
-    console.log("I can run");
-  },
-};
-
-mammal.__proto__ = animal;
-cat.__proto__ = mammal;
-console.log(mammal.limbAmount)
-cat.eat()
-
-const marusia = Object.create(cat, {
-    name: {
-        value: 'Marusia',
-        enumerable: true,
-    }
-})
-
-console.log(marusia)
-// cat.type cat.__proto__mammal__animal__proto__Object
-
-const myArr = [10]
-const a = 110
-console.log(myArr.valueOf())
-console.log(a.valueOf());
+console.log(ukraine.getInfo())
+console.log(usa.getInfo());
+console.log(usa.getInfo === ukraine.getInfo);
+console.log(ukraine)
+console.log(usa instanceof Country)
