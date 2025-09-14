@@ -111,7 +111,7 @@ const freinds = [
 const allBooks = freinds.reduce((prev, curr) => [...prev, ...curr.books], []);
 //console.log(allBooks);
 
-//*Own implementation of freduce
+//*Own implementation of reduce
 
 const myReduce = (arr, callback, starValue) => {
   let result;
