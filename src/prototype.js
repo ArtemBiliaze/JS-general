@@ -18,6 +18,8 @@ MyArray.prototype = new MyArrayProto();
 
 const myArr = new MyArray(10);
 const myArr1 = new MyArray(100, 500, 700, 900, 1000);
+const myArrArr = new MyArray([2, 3], [4, [5, 6, [7, 8, [9, 10, [11, 12]]]]]);
+
 
 const arr = [20, 30];
 const arr1 = [];
@@ -80,6 +82,9 @@ function MyArrayProto() {
   };
   this.concat = function (...args) {
     const result = new MyArray();
+    this.forEach((el) => {
+      result.push(el);
+    });
     for (let i = 0; i < args.length; i++) {
       if (Array.isArray(args[i])) {
         result.push(...args[i]);
@@ -95,49 +100,47 @@ function MyArrayProto() {
   };
   this.reverse = function (callback) {
     const lehgthMinusOne = this.length - 1;
-      //let temp;
-    for(let i = 0; i < Math.floor(this.length / 2); i++){
-        // temp = this[i];
-        // this[i] = this[lehgthMinusOne - i];
-        // this[lehgthMinusOne - i] = temp;
-        [this[i], this[lehgthMinusOne - i]] = [
-          this[lehgthMinusOne - i],
-          this[i],
-        ];
+    //let temp;
+    for (let i = 0; i < Math.floor(this.length / 2); i++) {
+      // temp = this[i];
+      // this[i] = this[lehgthMinusOne - i];
+      // this[lehgthMinusOne - i] = temp;
+      [this[i], this[lehgthMinusOne - i]] = [this[lehgthMinusOne - i], this[i]];
     }
     return this;
   };
 }
 console.log(myArr1);
-console.log(myArr1.reverse())
+console.log(myArr1.reverse());
 //console.log(myArr.concat([1, 3], true, myArr1));
 
 //*Destructure
 let a = 10;
 let b = 100;
-[a, b] = [b, a]
-console.log(a)
-console.log(b)
+[a, b] = [b, a];
+console.log(a);
+console.log(b);
 
-const person = ['John', 'Doe'];
+const person = ["John", "Doe"];
 let [firstName, lastName] = person;
-console.log(firstName)
+console.log(firstName);
 console.log(lastName);
 
-const countryArr = ['Ukraine', 'Kiev', 1000, 200];
+const countryArr = ["Ukraine", "Kiev", 1000, 200];
 const info = {};
 [info.country, info.capital, , info.area] = countryArr;
 const [country, capital, ...rest] = countryArr;
 console.log(country);
-console.log(capital)
+console.log(capital);
 console.log(rest);
-console.log(info)
-info.region = ['Dnipro', 'Zapp', 'Odessa']
-let {country: countr = 'usa',
-     capital: capi = 'washington',
-      area,
-      region:[dnipro, zapp, odessa],
-    } = info;
+console.log(info);
+info.region = ["Dnipro", "Zapp", "Odessa"];
+let {
+  country: countr = "usa",
+  capital: capi = "washington",
+  area,
+  region: [dnipro, zapp, odessa],
+} = info;
 console.log(countr);
 console.log(capi);
 // console.log(dnipro)
