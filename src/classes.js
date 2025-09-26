@@ -124,76 +124,97 @@ const an = new Plain("plain", 500);
 console.log(an);
 //
 //* class MyArray
-// class MyArray {
-//   constructor(...args) {
-// this.length = 0;
-// for (let i = 0; i < args.length; i++) {
-//   this.push(args[i]);
-// }
-//   }
-//
-//   static isMyArray(obj) {
-// return obj instanceof MyArray;
-//   }
-//   push(...args) {
-// if (args) {
-//   for (let i = 0; i < args.length; i++) {
-// this[this.length++] = args[i];
-//   }
-// }
-// return this.length;
-//   }
-//
-//   pop() {
-// if (this.length === 0) {
-//   return;
-// }
-// const lastItem = this[this.length - 1];
-// delete this[--this.length];
-// return lastItem;
-//   }
-//
-//   forEach(callback) {
-// for (let i = 0; i < this.length; i++) {
-//   callback(this[i], i, this);
-// }
-//   }
-//
-//   concat(...args) {
-// const result = new MyArray();
-// this.forEach((el) => {
-//   result.push(el);
-// });
-// for (let i = 0; i < args.length; i++) {
-//   if (Array.isArray(args[i])) {
-// result.push(...args[i]);
-//   } else if (MyArray.isMyArray(args[i])) {
+
+class MyArrayIterator{
+    /**
+     * @param {MyArray} myArray
+     */
+    constructor(myArray){
+        this.array = myArray;
+        this.count = 0;
+    }
+    next(){
+        return {
+            value: this.array[this.count++],
+            done: this.count > this.array.length,
+        }
+    }
+}
+class MyArray {
+  constructor(...args) {
+this.length = 0;
+for (let i = 0; i < args.length; i++) {
+  this.push(args[i]);
+}
+  }
+
+  static isMyArray(obj) {
+return obj instanceof MyArray;
+  }
+  push(...args) {
+if (args) {
+  for (let i = 0; i < args.length; i++) {
+this[this.length++] = args[i];
+  }
+}
+return this.length;
+  }
+
+  pop() {
+if (this.length === 0) {
+  return;
+}
+const lastItem = this[this.length - 1];
+delete this[--this.length];
+return lastItem;
+  }
+
+  forEach(callback) {
+for (let i = 0; i < this.length; i++) {
+  callback(this[i], i, this);
+}
+  }
+
+  concat(...args) {
+const result = new MyArray();
+this.forEach((el) => {
+  result.push(el);
+});
+for (let i = 0; i < args.length; i++) {
+  if (Array.isArray(args[i])) {
+result.push(...args[i]);
+  } else if (MyArray.isMyArray(args[i])) {
+    result.push(...args[i])
 // for (let j = 0; j < args[i].length; j++) {
 //   result.push(args[i][j]);
 // }
-//   } else {
-// result.push(args[i]);
-//   }
-// }
-// return result;
-//   }
-//   flat(depth = 1){
-// let newMyArray = new MyArray();
-// this.forEach(item => {
-// if(MyArray.isMyArray(item) && depth){
-//   const tempMyArr = item.flat(depth - 1)
-//   newMyArray = newMyArray.concat(tempMyArr);
-// } else if (item !== undefined){
-// newMyArray.push(item);
-// }
-// })
-// return newMyArray;
-//   }
-// }
-//
-//const myArrArr = new MyArray([2,3], [4, [5, 6, [7, 8, [9, 10, [11, 12]]]]])
-// const myArrArr = new MyArray(
-//   new MyArray(1, 2, new MyArray(3, 4, new MyArray(5, 6, new MyArray(7, 8))))
-// );
-// console.log(myArrArr.concat([5, 7], false, "str"));
-// console.log(myArrArr.flat(Infinity));
+  } else {
+result.push(args[i]);
+  }
+}
+return result;
+  }
+  flat(depth = 1){
+let newMyArray = new MyArray();
+this.forEach(item => {
+if(MyArray.isMyArray(item) && depth){
+  const tempMyArr = item.flat(depth - 1)
+  newMyArray = newMyArray.concat(tempMyArr);
+} else if (item !== undefined){
+newMyArray.push(item);
+}
+})
+return newMyArray;
+  }
+  [Symbol.iterator](){
+    return new MyArrayIterator(this);
+  }
+}
+
+const myArrArr = new MyArray([2,3], [4, [5, 6, [7, 8, [9, 10, [11, 12]]]]])
+const myArrArr1 = new MyArray(
+  new MyArray(1, 2, new MyArray(3, 4, new MyArray(5, 6, new MyArray(7, 8))))
+);
+console.log(myArrArr.concat([5, 7], false, "str"));
+console.log(myArrArr1.flat(Infinity));
+// 

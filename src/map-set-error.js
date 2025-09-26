@@ -167,38 +167,98 @@
 
 //* Create own Error object
 
-class UserError extends Error {
-  constructor(value, options, ...params) {
-    super(...params);
-    this.name = "userError";
-    this.argument = value;
-    this.cause = options.cause ?? "Common error";
-  }
+// class UserError extends Error {
+//   constructor(value, options, ...params) {
+// super(...params);
+// this.name = "userError";
+// this.argument = value;
+// this.cause = options.cause ?? "Common error";
+//   }
+// }
+//
+// class User {
+//   constructor(userName, userAge) {
+// const age = parseInt(userAge);
+// // if (Number.isNaN(age)) throw new UserError(userAge, {cause: 'Unexpected value'}, `Age must be a number`);
+// if (age < 0 || age > 150)
+//   throw new UserError(userAge,`Age must be betweem 0 and 150`);
+// this.name = userName;
+// this.age = age;
+//   }
+//   printProps() {
+// return `Name is ${this.name}, age is ${this.age}`;
+//   }
+// }
+// try {
+// const bill = new User('Bill', 40)
+// const harri = new User("Harri", 'ghh');
+// console.log(bill.printProps())
+// console.log(harri.printProps());
+// } catch (error) {
+// if(error instanceof UserError){
+// console.log(`Error type User. Incorrect value ${error.message}`)
+// console.log(`Error cause is ${error.cause}`);
+// } else {
+// console.log(error.message)
+// }
+// }
+
+//* Symbol
+
+const symb1 = Symbol("UserId");
+const symb2 = Symbol("UserId");
+console.log(symb1 === symb2);
+
+const symb3 = Symbol.for("UserId");
+const symb4 = Symbol.for("UserId");
+console.log(symb3 === symb4);
+console.log(Symbol.keyFor(symb4));
+console.log(Symbol.keyFor(symb1));
+//* Obj props
+
+const mySuperSecretPassword = Symbol("mySuperSecretPassword");
+const myObj = {
+  fullName: "Bill",
+};
+
+myObj.myPassword = "password";
+myObj[mySuperSecretPassword] = "password - qwerty";
+for (const key in myObj) {
+  console.log(`${key} = ${myObj[key]}`);
 }
 
-class User {
-  constructor(userName, userAge) {
-    const age = parseInt(userAge);
-    if (Number.isNaN(age)) throw new UserError(userAge, {cause: 'Unexpected value'}, `Age must be a number`);
-    if (age < 0 || age > 150)
-      throw new UserError(userAge,`Age must be betweem 0 and 150`);
-    this.name = userName;
-    this.age = age;
-  }
-  printProps() {
-    return `Name is ${this.name}, age is ${this.age}`;
-  }
+// console.log(Object.keys(myObj));
+// console.log(Object.getOwnPropertyNames(myObj));
+// console.log(myObj[mySuperSecretPassword]);
+// console.log(myObj);
+
+//* Iterator
+
+const user = {
+  fname: "Jhon",
+  lname: "Doe",
+  age: 30,
+  email: "j-doe@gamil.com",
+  phone: "+380(066)-123-45-67",
+};
+function iterFunction() {
+  const arrEntries = Object.entries(this);
+  let current = 0;
+  let last = arrEntries.length;
+  return {
+    next() {
+      if (current < last) {
+        return {
+          done: false,
+          value: arrEntries[current++],
+        };
+      }
+      return {
+        done : true,
+      }
+    },
+  };
 }
-try {
-    const bill = new User('Bill', 40)
-    const harri = new User("Harri", 'ghh');
-    console.log(bill.printProps())
-    console.log(harri.printProps());
-} catch (error) {
-    if(error instanceof UserError){
-        console.log(`Error type User. Incorrect value ${error.message}`)
-        console.log(`Error cause is ${error.cause}`);
-    } else {
-        console.log(error.message)
-    }
-}
+user[Symbol.iterator] = iterFunction;
+const props = [...user]
+console.log(props)
