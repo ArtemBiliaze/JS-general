@@ -142,20 +142,20 @@
  */
 
 //*Throw error
-// class User {
-//   constructor(userName, userAge) {
-// const age = parseInt(userAge);
-// if (Number.isNaN(age)) throw new TypeError(`Age must be a number`);
-// if (age < 0 || age > 150)
-//   throw new RangeError(`Age must be betweem 0 and 150`);
-// this.name = userName;
-// this.age = age;
-//   }
-//   printProps() {
-// return `Name is ${this.name}, age is ${this.age}`;
-//   }
-// }
-//
+class User {
+  constructor(userName, userAge) {
+const age = parseInt(userAge);
+if (Number.isNaN(age)) throw new TypeError(`Age must be a number`);
+if (age < 0 || age > 150)
+  throw new RangeError(`Age must be betweem 0 and 150`);
+this.name = userName;
+this.age = age;
+  }
+  printProps() {
+return `Name is ${this.name}, age is ${this.age}`;
+  }
+}
+
 // try {
 //   const jhon = new User("Jhon", -10);
 //   console.log(jhon.printProps());
@@ -179,7 +179,7 @@
 // class User {
 //   constructor(userName, userAge) {
 // const age = parseInt(userAge);
-// // if (Number.isNaN(age)) throw new UserError(userAge, {cause: 'Unexpected value'}, `Age must be a number`);
+ // if (Number.isNaN(age)) throw new UserError(userAge, {cause: 'Unexpected value'}, `Age must be a number`);
 // if (age < 0 || age > 150)
 //   throw new UserError(userAge,`Age must be betweem 0 and 150`);
 // this.name = userName;
