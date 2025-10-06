@@ -37,46 +37,23 @@
 // console.log(divContainer.className);
 // console.log(divContainer.removeAttribute('class'));
 
-//*Керування розповсюдженням подій
-const body = document.body;
-const section = document.querySelector('section');
-const btn = document.querySelector('button')
+const div = document.querySelector('.div')
 
-// function clickHandler(e){
-    // console.log("this >> ", this); // = currentTarget
-     // console.log("e.target >> ", e.target); // ціль подіі, найбільш занурений елемент
-    // console.log("e.currentTarget >> ", e.currentTarget);
-//    console.log('-----------------------------')
-//    e.target.style.backgroundColor = 'red'
-// }
+div.addEventListener('click', function () {
+    // this.classList.add('div2')
+    // this.classList.remove("div");
+    this.classList.toggle('div2')
+})
 
-//* Bubbling and capturing / порядок виклику обробників
+div.style.color = 'red'
 
-// * (capturing) на занурення
-// body.addEventListener("click", clickHandler, { capture: true });
-// section.addEventListener("click", clickHandler, { capture: true });
-// btn.addEventListener("click", clickHandler, { capture: true });
+// div.className += ' div2'
 
-//* (bubbling) на сплиття по дефолту
-// btn.addEventListener("click", clickHandler);
-// section.addEventListener("click", clickHandler);
-// body.addEventListener("click", clickHandler);
-// 
+const h1 = document.createElement('h1')
+document.body.appendChild(h1)
+h1.classList.add('div')
+h1.textContent = 'Я заголовок'
 
-//* Припинення розповсюдження подій
-let clickCounter = 0;
-body.addEventListener("click", ()=>{
-    clickCounter++;
-    console.log('clickCounter >> ', clickCounter)
-});
-btn.addEventListener("click", (e) => {
-  e.stopPropagation(); // припинення розповсюдження подій
-});
-
-//body capture
-//section capture
-//btn capture
-
-//btn X
-//section
-//body
+h1.addEventListener('click', function(){
+    this.classList.toggle('div')
+})
