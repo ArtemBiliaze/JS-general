@@ -47,7 +47,7 @@ div.addEventListener('click', function () {
 
 div.style.color = 'red'
 
-// div.className += ' div2'
+// div.className = 'div div2' //* className 
 
 const h1 = document.createElement('h1')
 document.body.appendChild(h1)
