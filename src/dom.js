@@ -37,23 +37,25 @@
 // console.log(divContainer.className);
 // console.log(divContainer.removeAttribute('class'));
 
-const div = document.querySelector('.div')
+const section = document.createElement('section')
+const divRoot  = document.querySelector('#root')
 
-div.addEventListener('click', function () {
-    // this.classList.add('div2')
-    // this.classList.remove("div");
-    this.classList.toggle('div2')
-})
+//* доодавання дочірнього єлемента append(кінець)/prepend(початок)
+divRoot.append(section);
+section.textContent = 'Lorem ipsum'
+section.style.backgroundColor = 'grey'
 
-div.style.color = 'red'
+const article = document.createElement('article')
+divRoot.prepend(article)
+article.textContent = 'article is the first child'
 
-// div.className = 'div div2' //* className 
+//*додавання сіблінгів before/after
+const btn = document.createElement('button')
+section.after(btn)
+btn.textContent = 'New Button'
 
-const h1 = document.createElement('h1')
-document.body.appendChild(h1)
-h1.classList.add('div')
-h1.textContent = 'Я заголовок'
-
-h1.addEventListener('click', function(){
-    this.classList.toggle('div')
+//*видалення
+const divForRemovable = document.querySelector(".removable");
+divForRemovable.addEventListener('mouseenter', function(){
+    this.remove()
 })
