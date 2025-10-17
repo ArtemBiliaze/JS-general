@@ -19,13 +19,31 @@
         <!-- <script defer src="./src/map.js"></script> -->
         <!-- <script defer src="./src/events.js"></script> -->
         <!-- <script defer src="./src/data-atribute.js"></script> -->
-         <script defer src="./src/setTimeout-setIntrerval.js"></script>
+        <!-- <script defer src="./src/setTimeout-setIntrerval.js"></script> -->
+        <!-- <script defer type="module" src="./src/tiles-delegation.js"></script> -->
+         <script defer ="./src/bom.js"></script>
         <title>Javascript</title>
     </head>
 
     <body>
-        <button>Get descount %</button>
-        <button class="color">Change COLOR</button>
+        <form id="rate">
+            <div>
+                <label for="'win">Winner</label>
+                <input type="text" id="win" name="winner">
+            </div>
+            <div>
+                <label for="'loose">Looser</label>
+                <input type="text" id="loose" name="looser">
+            </div>
+            <div>
+                <p>New Rate</p>
+                <span id="new-rate"></span>
+            </div>
+            <div class="btn">
+                <button>Calculate</button>
+            </div>
+        </form>
+
     </body>
 
 </html>
